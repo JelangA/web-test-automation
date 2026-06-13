@@ -90,4 +90,14 @@ public class DashboardPageActions {
                 "LOGINFO: Sesi dibersihkan mutlak. Browser dialihkan kembali ke gerbang login."
         );
     }
+    public void clickNavbarMenu(String menuName) {
+        wait.until(ExpectedConditions.visibilityOfAllElements(page.navbarMenus));
+        for (WebElement menu : page.navbarMenus) {
+            if (menu.getText().trim().equalsIgnoreCase(menuName)) {
+                menu.click();
+                return;
+            }
+        }
+        throw new RuntimeException("Menu " + menuName + " tidak ditemukan di navbar");
+    }
 }
