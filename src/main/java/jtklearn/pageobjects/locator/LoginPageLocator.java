@@ -20,4 +20,10 @@ public class LoginPageLocator {
     // Pesan error SweetAlert
     @FindBy(id = "swal2-html-container")
     public WebElement errorMessage;
+
+    @FindBy(css = "div[aria-modal='true']")
+    public WebElement popup;
+
+    @FindBy(css = "button[class='swal2-confirm swal2-styled']")
+    public WebElement buttonTutup;
 }

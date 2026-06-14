@@ -43,4 +43,9 @@ public class LoginPageActions {
         wait.until(ExpectedConditions.visibilityOf(page.errorMessage));
         return page.errorMessage.getText();
     }
+
+    public void clickButtonTutup() {
+        wait.until(ExpectedConditions.elementToBeClickable(page.buttonTutup));
+        page.buttonTutup.click();
+    }
 }

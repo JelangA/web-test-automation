@@ -144,4 +144,43 @@ public class LoginSteps {
         assertThat(driver().getCurrentUrl())
                 .isEqualTo(expectedUrl);
     }
+
+    // ========================================================================
+    // LOGIN GAGAL
+    // ========================================================================
+
+    @Then("sistem menolak proses login")
+    public void sistem_menolak_proses_login() {
+        // Validation that user is not redirected to dashboard
+        assertThat(driver().getCurrentUrl())
+                .as("URL tidak boleh mengarah ke dashboard")
+                .doesNotContain("dashboard");
+    }
+
+    @And("sistem menampilkan pesan kesalahan login")
+    public void sistem_menampilkan_pesan_kesalahan_login() {
+        String errorMessage = loginPage.getErrorMessage();
+        assertThat(errorMessage)
+                .as("Pesan kesalahan harus sesuai")
+                .contains("Alamat email tidak ditemukan! Masukkan alamat email yang benar!");
+    }
+
+    @And("muncul popup pesan kesalahan dan menekan button tutup")
+    public void muncul_popup_pesan_kesalahan_dan_menekan_button_tutup() {
+        loginPage.clickButtonTutup();
+    }
+
+    @And("pengguna tetap berada pada halaman login")
+    public void pengguna_tetap_berada_pada_halaman_login() {
+        assertThat(driver().getCurrentUrl())
+                .as("Pengguna harus tetap di halaman login")
+                .contains("jtk-learn");
+    }
+
+    @And("session login tidak terbentuk")
+    public void session_login_tidak_terbentuk() {
+        assertThat(driver().getCurrentUrl())
+                .as("Session login tidak terbentuk, pengguna belum di dashboard")
+                .doesNotContain("dashboard");
+    }
 }
